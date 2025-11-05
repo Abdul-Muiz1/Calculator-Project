@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-900">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muiz Modern Calculator</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <!-- Link to your custom CSS file -->
+    <link rel="stylesheet" href="calculate.css">
+</head>
+<body class="h-full font-sans antialiased flex items-center justify-center text-white p-4">
+
+    <div class="w-full max-w-xs mx-auto">
+        <h1 class="text-2xl font-bold text-center mb-4 text-cyan-400"> Muiz Calculator</h1>
+        
+        <!-- Calculator Body -->
+        <div class="bg-slate-800 rounded-2xl shadow-2xl p-5 unselectable">
+            
+            <!-- Display -->
+            <div id="display-container" class="bg-slate-900 rounded-lg p-5 mb-5 text-right overflow-hidden">
+                <!-- This inner div will be scaled down if the number is too long -->
+                <div id="display" class="text-5xl font-light text-white break-all" style="min-height: 60px;">0</div>
+            </div>
+
+            <!-- Buttons Grid -->
+            <div class="grid grid-cols-4 gap-3">
+                
+                <!-- Row 1 -->
+                <button data-key="Escape" data-type="clear" class="calc-button text-xl font-medium bg-cyan-600 hover:bg-cyan-500 rounded-lg p-5 col-span-2">AC</button>
+                <button data-key="Backspace" data-type="backspace" class="calc-button text-xl font-medium bg-slate-700 hover:bg-slate-600 rounded-lg p-5">DEL</button>
+                <button data-key="/" data-type="operator" class="calc-button text-2xl font-medium bg-orange-600 hover:bg-orange-500 rounded-lg p-5">/</button>
+                
+                <!-- Row 2 -->
+                <button data-key="7" data-type="digit" class="calc-button text-xl font-medium bg-slate-700 hover:bg-slate-600 rounded-lg p-5">7</button>
+                <button data-key="8" data-type="digit" class="calc-button text-xl font-medium bg-slate-700 hover:bg-slate-600 rounded-lg p-5">8</button>
+                <button data-key="9" data-type="digit" class="calc-button text-xl font-medium bg-slate-700 hover:bg-slate-600 rounded-lg p-5">9</button>
+                <button data-key="*" data-type="operator" class="calc-button text-2xl font-medium bg-orange-600 hover:bg-orange-500 rounded-lg p-5">*</button>
+                
+                <!-- Row 3 -->
+                <button data-key="4" data-type="digit" class="calc-button text-xl font-medium bg-slate-700 hover:bg-slate-600 rounded-lg p-5">4</button>
+                <button data-key="5" data-type="digit" class="calc-button text-xl font-medium bg-slate-700 hover:bg-slate-600 rounded-lg p-5">5</button>
+                <button data-key="6" data-type="digit" class="calc-button text-xl font-medium bg-slate-700 hover:bg-slate-600 rounded-lg p-5">6</button>
+                <button data-key="-" data-type="operator" class="calc-button text-2xl font-medium bg-orange-600 hover:bg-orange-500 rounded-lg p-5">-</button>
+                
+                <!-- Row 4 -->
+                <button data-key="1" data-type="digit" class="calc-button text-xl font-medium bg-slate-700 hover:bg-slate-600 rounded-lg p-5">1</button>
+                <button data-key="2" data-type="digit" class="calc-button text-xl font-medium bg-slate-700 hover:bg-slate-600 rounded-lg p-5">2</button>
+                <button data-key="3" data-type="digit" class="calc-button text-xl font-medium bg-slate-700 hover:bg-slate-600 rounded-lg p-5">3</button>
+                <button data-key="+" data-type="operator" class="calc-button text-2xl font-medium bg-orange-600 hover:bg-orange-500 rounded-lg p-5">+</button>
+                
+                <!-- Row 5 -->
+                <button data-key="0" data-type="digit" class="calc-button text-xl font-medium bg-slate-700 hover:bg-slate-600 rounded-lg p-5 col-span-2">0</button>
+                <button data-key="." data-type="decimal" class="calc-button text-xl font-medium bg-slate-700 hover:bg-slate-600 rounded-lg p-5">.</button>
+                <button data-key="Enter" data-type="equals" class="calc-button text-2xl font-medium bg-orange-600 hover:bg-orange-500 rounded-lg p-5">=</button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to your JavaScript file -->
+    <!-- 'defer' ensures the script runs after the HTML is parsed -->
+    <script src="calculate.js" defer></script>
+</body>
+</html>
